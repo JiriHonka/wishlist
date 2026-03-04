@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  {% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <section style="margin-bottom:20px">
+    <a href="{{ url_for('add_item_page') }}" style="padding:12px 20px;background:#0366d6;color:white;text-decoration:none;border-radius:4px;display:inline-block">+ Add New Item</a>
+  </section>
+
+  {% if items and items|length > 0 %}
+    {% set headers = items[0].keys() %}
+    <table>
+      <thead>
+        <tr>
+          {% for h in headers %}
+            <th>{{ h }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in items %}
+          <tr>
+            {% for h in headers %}
+              <td>
+                {% if h == 'image_url' and it[h] %}
+                  <img src="{{ it[h] }}" alt="{{ it.title or '' }}" class="thumb">
+                {% elif h == 'link_url' and it[h] %}
+                  <a href="{{ it[h] }}" class="link" target="_blank">Odkaz</a>
+                {% else %}
+                  {{ it[h] }}
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Žádná data k zobrazení.</p>
+  {% endif %}
+{% endblock %}
