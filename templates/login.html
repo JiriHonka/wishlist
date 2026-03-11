@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Seznam přání{% endblock %}
+
+{% block header %}Login to Wishlist{% endblock %}
+
+{% block content %}
+  <section style="max-width:400px">
+    <form action="{{ url_for('login') }}" method="post">
+      <div style="margin-bottom:12px">
+        <label>Username<br><input name="username" required style="width:100%;padding:8px;box-sizing:border-box"></label>
+      </div>
+      <div style="margin-bottom:12px">
+        <label>Password<br><input name="password" type="password" required style="width:100%;padding:8px;box-sizing:border-box"></label>
+      </div>
+      <div style="margin-top:16px">
+        <button type="submit" style="padding:10px 20px;background:#0366d6;color:white;border:none;cursor:pointer;border-radius:4px">Login</button>
+        <a href="{{ url_for('home') }}" style="margin-left:10px;padding:10px 20px;background:#ddd;color:#222;text-decoration:none;border-radius:4px;display:inline-block">Cancel</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}
